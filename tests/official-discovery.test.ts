@@ -1,0 +1,26 @@
+import {describe,it,expect,vi} from 'vitest';
+import {discoverOfficial,parseOfficialDescription,officialDomains,officialUrl,type OfficialSource} from '../server/adapters/official-description';
+import {reviewImageCandidates,searchReviews} from '../server/adapters/review-search';
+import {productEvidence,productQuery,styleLink} from '../src/core/product-context';
+import {emptyProduct} from '../src/core/types';
+import {factsFromSources,descriptionDraft} from '../src/core/listing';
+const p={...emptyProduct(),brand:'New Balance × Stone Island',name:'【NEW BALANCE x STONE ISLAND】574 GHOST Dark Grey',model:'574',color:'Dark Grey',url:'https://www.buyma.com/item/122837656/'};
+const url='https://www.stoneisland.com/en-us/574-ghost.html';
+const source:OfficialSource={title:'New Balance Stone Island 574 GHOST',model:'',description:'The dark grey model has suede uppers. ENCAP cushioning and EVA foam.',sourceUrl:url,contentType:'html',checkedAt:'2026-10-29T00:00:00Z',status:'extracted'};
+describe('공식 홈페이지 자동 검색과 본문 대조',()=>{
+ it('참여 브랜드 공식 도메인과 그룹 보도자료만 허용',()=>{expect(officialDomains(p)).toContain('monclergroup.com');expect(()=>officialUrl('https://store.example.com/574',officialDomains(p))).toThrow();});
+ it('검색 스니펫이 아니라 읽은 공식 본문만 설명으로 반환',async()=>{const search=vi.fn(async()=>[{link:url,title:'New Balance Stone Island 574 GHOST Dark Grey',description:'Search-only shipping offer'}]);const read=vi.fn(async(link:string)=>({...source,sourceUrl:link}));const result=await discoverOfficial(p,{},search,read);expect(search).toHaveBeenCalled();expect(read).toHaveBeenCalledWith(url);expect(result.sources.some(s=>s.accepted)).toBe(true);expect(result.sources.every(s=>!s.description.includes('Search-only'))).toBe(true);});
+ it('같은 574 Ghost라도 2026 다른 색상은 자동 연결하지 않음',async()=>{const result=await discoverOfficial(p,{},async()=>[{link:url}],async(link)=>({...source,sourceUrl:link,description:'New Balance Stone Island 574 Ghost Collection 2 in Dust Grey, Slate Blue and Dark Beige.'}));expect(result.sources.every(s=>!s.accepted)).toBe(true);});
+ it('공식 본문 403을 성공이나 검색 설명으로 대체하지 않음',async()=>{const result=await discoverOfficial(p,{},async()=>[{link:url,title:'574 GHOST Dark Grey'}],async()=>{throw new Error('HTTP 403');});expect(result.sources).toEqual([]);expect(result.attempts[0].status).toBe('HTTP 403');});
+ it('다른 브랜드와 SKU 불일치는 자동 제외',async()=>{const exact={...p,model:'U574BST1'};const result=await discoverOfficial(exact,{},async()=>[{link:url}],async(link)=>({...source,sourceUrl:link,model:'U574BST2',description:'New Balance Stone Island 574 GHOST Dark Grey U574BST1 U574BST2'}));expect(result.sources.every(s=>!s.accepted)).toBe(true);});
+ it('공식 HTML 본문에서 내비게이션과 추천상품 문구 제외',()=>{const data=parseOfficialDescription('<title>574 Ghost</title><main><h1>New Balance Stone Island 574 Ghost</h1><p>Dark grey suede uppers and ENCAP cushioning.</p><aside>Other sneaker</aside><div class="recommended"><p>Different product free shipping</p></div></main>',url);expect(data.description).toContain('suede uppers');expect(data.description).not.toMatch(/Other|Different/);});
+ it('원본과 공식 본문을 함께 반영하고 출처를 보존',()=>{const facts=factsFromSources(p,'EVA foam.',[source]);expect(facts.some(f=>f.source==='original')).toBe(true);expect(facts.some(f=>f.source==='official'&&f.sourceUrl===url)).toBe(true);expect(descriptionDraft(p,'574 GHOST',facts)).toContain('EVAフォームとENCAP');});
+ it('여러 공식 자료의 충돌 사양은 모두 기본 제외',()=>{const facts=factsFromSources(p,'', [{description:'素材: Cotton',sourceUrl:url},{description:'素材: Nylon',sourceUrl:'https://www.newbalance.com/p/574'}]);expect(facts.filter(f=>f.key==='material').every(f=>!f.selected)).toBe(true);});
+});
+describe('웹 후기 검색과 STYLE 링크',()=>{
+ it('브랜드·제품명·색상을 검색어에 보존',()=>expect(productQuery(p)).toBe('New Balance Stone Island 574 GHOST Dark Grey'));
+ it('후기 이미지에서 다른 모델과 단일 브랜드 제품 제외',()=>{const rows=[{title:'New Balance Stone Island 574 Ghost Dark Grey review',link:'https://images.example.com/good.jpg'},{title:'New Balance 574 review',link:'https://images.example.com/other.jpg'},{title:'New Balance Stone Island 990 review',link:'https://images.example.com/wrong.jpg'}];const images=reviewImageCandidates(rows,p,'query');expect(images).toHaveLength(1);expect(images[0].type).toBe('web-review');expect(images[0].sourcePageUrl).toContain('search.naver.com');expect(images[0].matchStatus).toContain('미확인');});
+ it('한국어 협업 제목과 고스트 표기도 대조',()=>expect(productEvidence(p,'뉴발란스 x 스톤 아일랜드 574 고스트 다크 그레이 후기')).toMatchObject({modelMatched:true,colorMatched:true,allBrands:true}));
+ it('일부 검색 오류에서도 수집 이미지와 후기 원문을 유지',async()=>{const result=await searchReviews(p,{},async(kind,q)=>{if(q.endsWith(' review'))throw new Error('limit');if(kind==='blog')return [{title:'New Balance Stone Island 574 Ghost 후기',description:'Dark Grey',link:'https://blog.naver.com/user/123'}];return [{title:'New Balance Stone Island 574 Ghost Dark Grey 후기',link:'https://images.example.com/1.jpg'}];});expect(result.images).toHaveLength(1);expect(result.posts).toHaveLength(1);expect(result.warnings).toHaveLength(1);});
+ it('STYLE은 지정 상품의 링크만 생성하고 외부 호스트 거부',()=>{expect(styleLink('https://kream.co.kr/products/613815?x=1')).toBe('https://kream.co.kr/social/products/613815?sort=featured');expect(styleLink('https://kream.co.kr.evil.test/products/613815')).toBe('');});
+});

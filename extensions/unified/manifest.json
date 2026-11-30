@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Product Finder · BUYMA·KREAM 통합",
+  "version": "2.3.0",
+  "description": "BUYMA와 KREAM에서 선택한 상품을 Product Finder로 가져오고 KREAM 스타일 사진을 수집합니다.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://kream.co.kr/*",
+    "https://image-studio.example.chatgpt.site/*",
+    "https://product-finder.example.chatgpt.site/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Product Finder · BUYMA·KREAM", "default_popup": "popup.html"},
+  "content_scripts": [
+    {"matches": ["https://www.buyma.com/r/*"], "js": ["buyma-content.js"], "run_at": "document_idle"},
+    {"matches": ["https://kream.co.kr/", "https://kream.co.kr/?*", "https://kream.co.kr/search*", "https://kream.co.kr/brand*", "https://kream.co.kr/products/*"], "js": ["buyma-content.js"], "run_at": "document_idle"},
+    {"matches": ["https://product-finder.example.chatgpt.site/*"], "js": ["buyma-bridge.js"], "run_at": "document_idle"},
+    {
+      "matches": ["https://image-studio.example.chatgpt.site/editor*", "https://product-finder.example.chatgpt.site/studio/editor*"],
+      "js": ["kream-editor-bridge.js"], "run_at": "document_idle", "all_frames": true
+    },
+    {
+      "matches": ["https://kream.co.kr/social/products/*/details*"],
+      "js": ["kream-collector-core.js", "kream-collector.js"], "run_at": "document_idle"
+    }
+  ]
+}

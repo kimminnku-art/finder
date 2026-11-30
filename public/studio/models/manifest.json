@@ -1,0 +1,38 @@
+[
+  {
+    "file": "vendor/ort/ort.wasm.min.mjs",
+    "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.mjs",
+    "bytes": 48904,
+    "sha256": "f53ed4792e758e7232f779d479eb8931b97ff3ab2e3b9a33ee00d1251ffdaad6"
+  },
+  {
+    "file": "vendor/ort/ort-wasm-simd-threaded.mjs",
+    "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.mjs",
+    "bytes": 24618,
+    "sha256": "745eb7c0ce6f18a6aa521971b2877babc7ffb27eecb58ab3bc6e5ef4692672e8"
+  },
+  {
+    "file": "vendor/ort/ort-wasm-simd-threaded.wasm",
+    "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.wasm",
+    "bytes": 11246032,
+    "sha256": "207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea"
+  },
+  {
+    "file": "models/u2netp.onnx",
+    "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+    "bytes": 4574861,
+    "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+  },
+  {
+    "file": "licenses/onnxruntime.txt",
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.20.1/LICENSE",
+    "bytes": 1073,
+    "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  },
+  {
+    "file": "licenses/u2net.txt",
+    "url": "https://raw.githubusercontent.com/xuebinqin/U-2-Net/master/LICENSE",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+]

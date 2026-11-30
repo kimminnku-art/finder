@@ -1,0 +1,8 @@
+export type Category = '의류'|'신발'|'가방'|'모자'|'액세서리'|'기타';
+export type Product = {listingVariantId?:string;buymaCategoryId?:string;brands?:import('./brands').BrandMention[];searchEvidence?:{snippet:string;matchedTerms:string[];query?:string};searchHints?:string[];referenceOfficial?:import('./research').ResearchData;research?:import('./research').ResearchData;listingId?:string;englishName?:string;koreanName?:string;sku?:string;colorCode?:string;releaseDate?:string;platform:string;url:string;brand:string;name:string;originalName:string;model:string;color:string;category:Category;image:string;sizes:string[];fetchedAt:string;provenance:Record<string,string>};
+export type PriceSnapshot = {availability?:'out-of-stock'|'available';size:string;amount:number|null;feeOverride?:number|null;kind:'instant-buy';source:'unavailable'|'manual'|'public'|'image';sourceUrl:string;observedAt:string|null;note:string};
+export type Price = Omit<PriceSnapshot,'source'> & {source:PriceSnapshot['source']|'supplier';supplierOffer?:import('../supplier-offer-inbox').SupplierOffer;kreamBaseline?:PriceSnapshot};
+export type Match = {status:'정확히 일치'|'일치 가능성 높음'|'확인 필요'|'일치하지 않음';reason:string};
+export type Settings = {regular:number;premium:number;vat:number;cap:number;capIncludesVat:boolean;normalShipping:number;fastShipping:number;rounding:'round'|'floor'|'ceil'};
+export type Packing = {product:number;package:number;box:number;cushion:number;tape:number;included:boolean;length:number;width:number;height:number;divisor:number;basis:'추정값'|'실측값'|'공식 자료';source:string;referenceSize:string};
+export const emptyProduct=():Product=>({platform:'manual',url:'',brand:'',name:'',originalName:'',model:'',color:'',category:'의류',image:'',sizes:[],fetchedAt:'',provenance:{}});

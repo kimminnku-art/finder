@@ -1,0 +1,31 @@
+import {describe,it,expect} from 'vitest';
+import {extractResearch} from '../server/adapters/research';
+import {safeImageUrl,clampCrop,conflicts,factualIntro,type Specification} from '../src/core/research';
+import {emptyProduct} from '../src/core/types';
+import {validateUrl} from '../server/safe-fetch';
+import {limited} from '../server/rate-limit';
+const source='https://www.buyma.com/item/123/';
+const image='https://cdn-images.buyma.com/imgdata/item/260101/0000000123/456/org.jpg';
+const json=(v:unknown)=>`<script type="application/ld+json">${JSON.stringify(v)}</script>`;
+const spec=(value:string):Specification=>({key:'material',label:'소재',value,source:'manual',sourceUrl:source,verifiedStatus:'manual',checkedAt:'2026-10-21'});
+describe('이미지와 리뷰 분리',()=>{
+ it('상품번호로 해당 상품 이미지만 수집',()=>{const html=json({'@type':'Product',image:[image,'https://cdn-images.buyma.com/imgdata/item/260101/0000000999/4/org.jpg']});expect(extractResearch(html,source,'buyma').images.map(i=>i.originalUrl)).toEqual([image])});
+ it('고해상도 원본 우선, 중복 제거',()=>{const html=json({'@type':'Product',image:[image.replace('org.jpg','428.jpg'),image]});const a=extractResearch(html,source,'buyma').images;expect(a).toHaveLength(1);expect(a[0].originalUrl).toBe(image);expect(a[0].thumbnailUrl).toContain('428.jpg')});
+ it('광고·사이트 로고 제외',()=>expect(extractResearch('<header><img src="https://cdn-assets.buyma.com/logo.png"></header>',source,'buyma').images).toEqual([]));
+ it('다른 BUYMA 상품번호에서도 재사용 가능',()=>{const html=json({'@type':'Product',image:image.replace('0000000123','0000000999')});expect(extractResearch(html,source.replace('123','999'),'buyma').images).toHaveLength(1)});
+ it('상품 그래프의 추천 상품 제외',()=>{const html=json({'@graph':[{'@type':'Product',url:'https://kream.co.kr/products/1',image:'https://kream-phinf.pstatic.net/a.jpg'},{'@type':'Product',url:'https://kream.co.kr/products/2',image:'https://kream-phinf.pstatic.net/b.jpg'}]});expect(extractResearch(html,'https://kream.co.kr/products/1','kream').images).toHaveLength(1)});
+ it('리뷰 원문이 없는 리뷰 이미지는 수집하지 않음',()=>{const html=json({'@type':'Review',image:'https://kream-phinf.pstatic.net/r.jpg'});expect(extractResearch(html,'https://kream.co.kr/products/1/reviews','kream').reviews).toHaveLength(0)});
+ it('리뷰 사이즈/날짜를 추측하지 않음',()=>{const html=json({'@type':'Review',url:'/reviews/42',image:'https://kream-phinf.pstatic.net/r.jpg',reviewRating:{ratingValue:5}});const a=extractResearch(html,'https://kream.co.kr/products/1/reviews','kream');expect(a.reviews[0].purchasedSize).toBe('');expect(a.reviews[0].wearingSize).toBe('');expect(a.reviews[0].createdAt).toBe('');expect(a.images[0].type).toBe('review')});
+ it('리뷰 상품 이미지와 혼합하지 않음',()=>{const html=json({'@type':'Product',image:'https://kream-phinf.pstatic.net/p.jpg',review:{'@type':'Review',url:'/reviews/42',image:'https://kream-phinf.pstatic.net/r.jpg',purchasedSize:'M',wearingSize:'L'}});const a=extractResearch(html,'https://kream.co.kr/products/1','kream');expect(a.images.map(x=>x.type)).toEqual(['kream','review']);expect(a.reviews[0].purchasedSize).toBe('M');expect(a.reviews[0].wearingSize).toBe('L')});
+});
+describe('공식 사양과 편집',()=>{
+ it('공식 로고만 선택',()=>{const html='<header><img src="/cdn/SALOMON_logo.png"><img src="/cdn/banner.png"></header>';const a=extractResearch(html,'https://salomon.co.kr/products/ld0274200','official');expect(a.images).toHaveLength(1);expect(a.images[0].type).toBe('brand-logo')});
+ it('L 기준 무게와 소재 보존',()=>{const html='<table><tr><td>L 사이즈 기준</td><td>517g</td></tr><tr><td>소재</td><td>100% 나일론</td></tr></table>';const a=extractResearch(html,'https://salomon.co.kr/products/ld0274200','official');expect(a.specifications[0].referenceSize).toBe('L');expect(a.specifications[1].value).toBe('100% 나일론')});
+ it('중복 사양 제거',()=>{const html=json({'@type':'ProductGroup',hasVariant:[{'color':'Grey'},{'color':'Grey'}]});expect(extractResearch(html,source,'buyma').specifications).toHaveLength(1)});
+ it('출처 충돌 표시 및 소개문에서 제외',()=>{const specs=[spec('나일론'),spec('면')];expect(conflicts(specs)).toHaveLength(1);expect(factualIntro({...emptyProduct(),name:'검증 상품'},specs)).not.toContain('소재')});
+ it('소개문에 알려진 사양만 반영',()=>expect(factualIntro({...emptyProduct(),name:'자켓'},[spec('나일론')])).toBe('자켓\n소재: 나일론.'));
+ it('영역 좌표는 원본 밖으로 벗어나지 않음',()=>expect(clampCrop({x:95,y:-10,width:40,height:20})).toEqual({x:95,y:0,width:5,height:20}));
+ it.each(['javascript:alert(1)','http://localhost/a.jpg','https://127.0.0.1/a.jpg','https://[::ffff:127.0.0.1]/a.jpg'])('위험 이미지 URL 거부 %s',u=>expect(safeImageUrl(u)).toBe(''));
+ it('리뷰 경로 허용, 비공개 경로 거부',()=>{expect(validateUrl('https://kream.co.kr/products/1/reviews').pathname).toBe('/products/1/reviews');expect(()=>validateUrl('https://kream.co.kr/api/private/reviews')).toThrow()});
+ it('분당 20회 초과 요청 제한',async()=>{const r=new Request('https://app.test',{headers:{'CF-Connecting-IP':'rate-test'}});for(let i=0;i<20;i++)expect(await limited(r)).toBe(false);expect(await limited(r)).toBe(true)});
+});

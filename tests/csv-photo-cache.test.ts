@@ -1,0 +1,23 @@
+import {it,expect,vi} from 'vitest';
+import {prepareCsvPhotoExports,imageSha256,type CsvExportPhoto} from '../src/core/csv-photo-export';
+import {photoAddressCache,PUBLIC_PHOTO_ORIGIN} from '../src/core/csv-photo-cache';
+import {emptyProduct} from '../src/core/types';
+import {publishListingImage,LISTING_IMAGE_ORIGIN} from '../server/listing-images';
+// @ts-ignore Browser module.
+import {productPhotoKey} from '../public/studio/product-store.mjs';
+const product={...emptyProduct(),platform:'BUYMA',url:'https://www.buyma.com/item/123/',name:'test'};
+const request={managementNumber:'PF-123',product,label:'test'};
+const blob=new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),'12345678901234567890'],{type:'image/png'});
+const photo:CsvExportPhoto={id:'p',productKey:productPhotoKey(product),blob,selected:true,hidden:false,order:0};
+function cache(){const data=new Map<string,string>();return photoAddressCache({getItem:k=>data.get(k)??null,setItem:(k,v)=>{data.set(k,v);}} as Storage);}
+const pub=()=>vi.fn(async(b:Blob)=>{const sha256=await imageSha256(b);return {sha256,url:`${PUBLIC_PHOTO_ORIGIN}/images/${sha256}.png`};});
+it('reuses only after validation, toggling off uploads normally',async()=>{const c=cache(),publish=pub(),verify=vi.fn(async()=>true),options={readPhotos:async()=>[photo],publish,cache:c,verifyPublished:verify,reusePublished:true};await prepareCsvPhotoExports([request],options);const reused=await prepareCsvPhotoExports([request],options);expect(reused.reused).toBe(1);expect(publish).toHaveBeenCalledTimes(1);expect(verify).toHaveBeenCalledTimes(1);await prepareCsvPhotoExports([request],{...options,reusePublished:false});expect(publish).toHaveBeenCalledTimes(2);});
+it('missing cached asset or verification failure uploads instead; changed bytes use new address',async()=>{const c=cache(),publish=pub(),options={readPhotos:async()=>[photo],publish,cache:c,reusePublished:true};await prepareCsvPhotoExports([request],options);await prepareCsvPhotoExports([request],{...options,verifyPublished:async()=>false});await prepareCsvPhotoExports([request],{...options,verifyPublished:async()=>{throw Error('network');}});const result=await prepareCsvPhotoExports([request],{...options,readPhotos:async()=>[{...photo,blob:new Blob([blob,'edit'],{type:'image/png'})}],verifyPublished:async()=>true});expect(publish).toHaveBeenCalledTimes(4);expect(result.reused).toBe(0);});
+it('does not accept arbitrary or wrong-hash cache URLs',async()=>{const c=cache(),hash=await imageSha256(blob);c.set(hash,'https://evil.test/a.png');expect(c.get(hash)).toBe(null);c.set(hash,`${PUBLIC_PHOTO_ORIGIN}/images/${'0'.repeat(64)}.png`);expect(c.get(hash)).toBe(null);});
+it('cancel during verification never uploads or completes CSV',async()=>{const c=cache(),publish=pub(),options={readPhotos:async()=>[photo],publish,cache:c,reusePublished:true};await prepareCsvPhotoExports([request],options);const ctrl=new AbortController();await expect(prepareCsvPhotoExports([request],{...options,signal:ctrl.signal,verifyPublished:async()=>{ctrl.abort();return true;}})).rejects.toMatchObject({name:'AbortError'});expect(publish).toHaveBeenCalledTimes(1);});
+const origin='https://product-finder.example.chatgpt.site';
+const check=(value:unknown)=>new Request(origin+'/api/listing-images',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(value)});
+const env={LISTING_IMAGE_ORIGIN,LISTING_IMAGE_SECRET:'test-only'};
+it('gateway checks exact public bytes without forwarding secret or uploading',async()=>{const sha256=await imageSha256(blob),fetcher=vi.fn<typeof fetch>(async()=>new Response(blob));const response=await publishListingImage(check({sha256,type:'image/png'}),env,fetcher);expect(await response.json()).toEqual({exists:true,sha256,url:`${PUBLIC_PHOTO_ORIGIN}/images/${sha256}.png`});expect(fetcher).toHaveBeenCalledTimes(1);expect(fetcher.mock.calls[0][1]).toMatchObject({redirect:'manual'});expect(fetcher.mock.calls[0][1]?.headers).toBeUndefined();});
+it.each([404,302,200])('gateway refuses missing/redirect/wrong bytes (%i)',async status=>{const sha256=await imageSha256(blob),fetcher=vi.fn<typeof fetch>(async()=>new Response('wrong',{status,headers:{'Content-Type':'image/png'}}));const response=await publishListingImage(check({sha256,type:'image/png'}),env,fetcher);expect(await response.json()).toEqual({exists:false});});
+it('gateway rejects malformed digest before network',async()=>{const fetcher=vi.fn<typeof fetch>();const response=await publishListingImage(check({sha256:'../../test',type:'image/png'}),env,fetcher);expect(response.status).toBe(400);expect(fetcher).not.toHaveBeenCalled();});

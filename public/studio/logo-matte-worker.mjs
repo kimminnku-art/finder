@@ -1,0 +1,2 @@
+import {autoMatteLogo} from './logo-matting.mjs';
+self.onmessage=({data})=>{try{const result=autoMatteLogo(new Uint8ClampedArray(data.pixels),data.width,data.height,{inPlace:true,onProgress:message=>self.postMessage({type:'progress',message})});self.postMessage({type:'result',...result,pixels:result.pixels.buffer},[result.pixels.buffer]);}catch(e){self.postMessage({type:'error',message:e.message});}};

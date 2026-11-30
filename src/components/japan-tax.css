@@ -1,0 +1,12 @@
+.japan-tax{margin:1rem 0;padding:1rem;border:1px solid #c8d8e9;border-radius:8px;background:#f7faff;color:#183754;text-align:left}
+.japan-tax h3{margin:0 0 .65rem;font-size:1rem;color:inherit}
+.japan-tax dl,.summary-card .japan-tax dl{margin:0 0 .4rem}
+.japan-tax dl>div,.summary-card .japan-tax dl>div{display:flex;justify-content:space-between;gap:.6rem;padding:.22rem 0}
+.japan-tax dt,.japan-tax dd,.summary-card .japan-tax dt,.summary-card .japan-tax dd{margin:0;color:#183754}
+.japan-tax dd{font-weight:700;font-variant-numeric:tabular-nums}
+.japan-tax-fields{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.japan-tax-fields .field{flex:1 1 9rem;min-width:0;margin:0}
+.japan-tax-fields input,.japan-tax-fields select{width:100%;max-width:100%;box-sizing:border-box}
+.japan-tax small,.japan-tax label span,.summary-card .japan-tax small,.summary-card .japan-tax label span{color:#425c73}
+.japan-tax details summary{cursor:pointer;color:#24547c}.japan-tax details a,.summary-card .japan-tax details a{display:block;margin-top:.4rem;color:#15548b}
+.japan-tax details p{margin:.4rem 0}.batch-price .batch-profit{color:#26435d}.batch-price .batch-profit.loss{color:#9e3535}

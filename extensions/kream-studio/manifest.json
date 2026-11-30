@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Image Studio · KREAM 전체 목록 연결",
+  "version": "1.1.0",
+  "description": "KREAM 스타일 페이지를 스크롤해 추가 사진을 내 Image Studio로 가져옵니다.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://kream.co.kr/*",
+    "https://image-studio.example.chatgpt.site/*",
+    "https://product-finder.example.chatgpt.site/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://image-studio.example.chatgpt.site/editor*",
+        "https://product-finder.example.chatgpt.site/studio/editor*"
+      ],
+      "js": [
+        "editor-bridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://kream.co.kr/social/products/*/details*"
+      ],
+      "js": [
+        "collector-core.js",
+        "collector.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

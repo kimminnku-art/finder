@@ -1,0 +1,247 @@
+{
+  "downloaded_at": "2026-10-29",
+  "source_repository": "https://github.com/google/fonts",
+  "license": "SIL Open Font License 1.1",
+  "total_font_bytes": 30284452,
+  "modifications": "None. Original upstream TTF bytes retained without subsetting or conversion.",
+  "fonts": [
+    {
+      "key": "nanumgothic",
+      "family": "Nanum Gothic",
+      "name_ko": "나눔고딕",
+      "description_ko": "깔끔한 고딕",
+      "weights": [
+        400,
+        700
+      ],
+      "style": "normal",
+      "license_file": "nanumgothic/OFL.txt",
+      "license_source": "https://github.com/google/fonts/blob/main/ofl/nanumgothic/OFL.txt",
+      "license_sha256": "eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f",
+      "license_copyright_header": "Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),\nwith Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver \nNanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver\nNanumBrush, NanumPen, Naver NanumPen.",
+      "files": [
+        {
+          "slug": "nanumgothic",
+          "file": "nanumgothic/NanumGothic-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanumgothic/NanumGothic-Regular.ttf",
+          "weight": 400,
+          "style": "normal",
+          "bytes": 2054744,
+          "sha256": "76f45ef4a6bcff344c837c95a7dcc26e017e38b5846d5ae0cdcb5b86be2e2d31",
+          "hangul_syllables": 11172,
+          "glyph_count": 13297,
+          "sample_covered": true,
+          "family_internal": "NanumGothic",
+          "subfamily_internal": "Regular"
+        },
+        {
+          "slug": "nanumgothic",
+          "file": "nanumgothic/NanumGothic-Bold.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanumgothic/NanumGothic-Bold.ttf",
+          "weight": 700,
+          "style": "normal",
+          "bytes": 2073868,
+          "sha256": "f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674",
+          "hangul_syllables": 11172,
+          "glyph_count": 13534,
+          "sample_covered": true,
+          "family_internal": "NanumGothic",
+          "subfamily_internal": "Bold"
+        }
+      ]
+    },
+    {
+      "key": "nanummyeongjo",
+      "family": "Nanum Myeongjo",
+      "name_ko": "나눔명조",
+      "description_ko": "차분한 명조",
+      "weights": [
+        400
+      ],
+      "style": "normal",
+      "license_file": "nanummyeongjo/OFL.txt",
+      "license_source": "https://github.com/google/fonts/blob/main/ofl/nanummyeongjo/OFL.txt",
+      "license_sha256": "8eb1c1019fe7fe6d0b6e7d7bbbba1d9cbdd969d8c5f26455708f6cfb8a77284c",
+      "license_copyright_header": "Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com),\nwith Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, \nNaver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen",
+      "files": [
+        {
+          "slug": "nanummyeongjo",
+          "file": "nanummyeongjo/NanumMyeongjo-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nanummyeongjo/NanumMyeongjo-Regular.ttf",
+          "weight": 400,
+          "style": "normal",
+          "bytes": 3058408,
+          "sha256": "7ed9e8653a8ed04285d51dc343ffea6eb3d9c73afc27383ea8929ee4ffd03205",
+          "hangul_syllables": 11172,
+          "glyph_count": 14695,
+          "sample_covered": true,
+          "family_internal": "NanumMyeongjo",
+          "subfamily_internal": "Regular"
+        }
+      ]
+    },
+    {
+      "key": "jua",
+      "family": "Jua",
+      "name_ko": "주아",
+      "description_ko": "둥근 제목체",
+      "weights": [
+        400
+      ],
+      "style": "normal",
+      "license_file": "jua/OFL.txt",
+      "license_source": "https://github.com/google/fonts/blob/main/ofl/jua/OFL.txt",
+      "license_sha256": "44a7c6e4c5572392ae122d3b1d8c6ba6fd640a7797e675384585d947f2773e3c",
+      "license_copyright_header": "Copyright 2018 The Jua Project Authors",
+      "files": [
+        {
+          "slug": "jua",
+          "file": "jua/Jua-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jua/Jua-Regular.ttf",
+          "weight": 400,
+          "style": "normal",
+          "bytes": 2119352,
+          "sha256": "769677aef240bfc3b9965f2b50748075bff885e6c6992fc591a3fb268279f898",
+          "hangul_syllables": 2367,
+          "glyph_count": 2520,
+          "sample_covered": true,
+          "family_internal": "Jua",
+          "subfamily_internal": "Regular"
+        }
+      ]
+    },
+    {
+      "key": "dohyeon",
+      "family": "Do Hyeon",
+      "name_ko": "도현",
+      "description_ko": "선명한 제목체",
+      "weights": [
+        400
+      ],
+      "style": "normal",
+      "license_file": "dohyeon/OFL.txt",
+      "license_source": "https://github.com/google/fonts/blob/main/ofl/dohyeon/OFL.txt",
+      "license_sha256": "de5ff32211a4340b01477af39ee339d639438955e409f79b666d4b9207f3c92c",
+      "license_copyright_header": "Copyright 2018 The Do Hyeon Project Authors",
+      "files": [
+        {
+          "slug": "dohyeon",
+          "file": "dohyeon/DoHyeon-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dohyeon/DoHyeon-Regular.ttf",
+          "weight": 400,
+          "style": "normal",
+          "bytes": 879764,
+          "sha256": "35644be7f28e0a68a447b1f7af351dcde5674b870f24f7b5f43e26d00b4ab653",
+          "hangul_syllables": 2437,
+          "glyph_count": 3094,
+          "sample_covered": true,
+          "family_internal": "Do Hyeon",
+          "subfamily_internal": "Regular"
+        }
+      ]
+    },
+    {
+      "key": "gaegu",
+      "family": "Gaegu",
+      "name_ko": "개구쟁이",
+      "description_ko": "자연스러운 손글씨",
+      "weights": [
+        400
+      ],
+      "style": "normal",
+      "license_file": "gaegu/OFL.txt",
+      "license_source": "https://github.com/google/fonts/blob/main/ofl/gaegu/OFL.txt",
+      "license_sha256": "53a9ce47085d9fef613c7ecb3730dc80d25962510bbea231b89564f58240f251",
+      "license_copyright_header": "Copyright 2018 The Gaegu Project Authors",
+      "files": [
+        {
+          "slug": "gaegu",
+          "file": "gaegu/Gaegu-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gaegu/Gaegu-Regular.ttf",
+          "weight": 400,
+          "style": "normal",
+          "bytes": 3165816,
+          "sha256": "aa52c98336f7c62e2896fc8b12b56a75d5b476d88a2f104b0980f4f7ce0adfc3",
+          "hangul_syllables": 2350,
+          "glyph_count": 2594,
+          "sample_covered": true,
+          "family_internal": "Gaegu",
+          "subfamily_internal": "Regular"
+        }
+      ]
+    },
+    {
+      "key": "gmarketsans",
+      "family": "Gmarket Sans",
+      "name_ko": "G마켓 산스",
+      "description_ko": "깔끔한 제목체",
+      "weights": [
+        300,
+        500,
+        700
+      ],
+      "style": "normal",
+      "license": "SIL Open Font License 1.1 as embedded, including Gmarket notice and clause 6",
+      "license_file": "gmarketsans/LICENSE.txt",
+      "license_source": "https://corp.gmarket.com/fonts/",
+      "license_origin": "Full English and Korean nameID 13 metadata extracted verbatim from uploaded original TTF (line endings normalized).",
+      "license_sha256": "26dc436ed817a61e25fce173d29a31117586b461affd2374db685165780a1a2b",
+      "license_copyright_header": "Copyright © 2019 eBay Korea Co., Ltd. All rights reserved.",
+      "files": [
+        {
+          "file": "gmarketsans/GmarketSansTTFLight.ttf",
+          "source": "User upload: GmarketSansTTF.zip",
+          "weight": 300,
+          "style": "normal",
+          "bytes": 2413604,
+          "sha256": "7e8e8c70349ed94acf3ea4c6962a56417fdfa0a8803bc6cf9dc36324d5656849",
+          "hangul_syllables": 11172,
+          "glyph_count": 12262
+        },
+        {
+          "file": "gmarketsans/GmarketSansTTFMedium.ttf",
+          "source": "User upload: GmarketSansTTF.zip",
+          "weight": 500,
+          "style": "normal",
+          "bytes": 2417020,
+          "sha256": "c6b9a2c10bfdb55975948ce191f9cf638955b5cfdc99149969add5b579262fc1",
+          "hangul_syllables": 11172,
+          "glyph_count": 12262
+        },
+        {
+          "file": "gmarketsans/GmarketSansTTFBold.ttf",
+          "source": "User upload: GmarketSansTTF.zip",
+          "weight": 700,
+          "style": "normal",
+          "bytes": 2511976,
+          "sha256": "ff7c354dd1a324e4cecc1223c4f71e74fa81be7027e0c7f6324c475909cacefc",
+          "hangul_syllables": 11172,
+          "glyph_count": 12262
+        }
+      ]
+    },
+    {
+      "key": "notosansjp",
+      "family": "Noto Sans JP",
+      "name_ko": "Noto Sans JP",
+      "description_ko": "일본어 고딕",
+      "weights": [
+        "100 900"
+      ],
+      "style": "normal",
+      "license_file": "notosansjp/OFL.txt",
+      "license_source": "https://github.com/google/fonts/blob/main/ofl/notosansjp/OFL.txt",
+      "license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "files": [
+        {
+          "path": "notosansjp/NotoSansJP.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+          "bytes": 9589900,
+          "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+        }
+      ],
+      "downloaded_at": "2026-11-01"
+    }
+  ],
+  "source_note": "Google Fonts assets and user-supplied Gmarket Sans. See each font entry for provenance and license."
+}

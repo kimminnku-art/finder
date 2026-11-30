@@ -1,0 +1,11 @@
+.batch-table-wrap td.bs-cell{padding:12px;background:#f1f6fb}
+.batch-supplier-search{background:#fff;border:1px solid #c6d7e7;border-radius:9px;padding:16px;color:#203750;font-size:14px;line-height:1.5}
+.batch-supplier-search header,.bs-heading,.bs-footer{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.batch-supplier-search h3,.batch-supplier-search h4{margin:0}
+.batch-supplier-search header span,.bs-heading span,.batch-supplier-search small,.supplier-web p,.supplier-web li span{color:#50657a}
+.supplier-web{margin:12px 0;padding:12px;border-radius:6px;background:#f4f7fa}.supplier-web ul{margin:8px 0;padding-left:18px}.supplier-web li span,.batch-supplier-search small{display:block;font-size:12px}.supplier-web p{margin:6px 0}
+.bs-all,.bs-grid label{display:flex;align-items:center;gap:8px;cursor:pointer}.bs-all{margin:10px 0}.bs-grid{display:grid;grid-template-columns:minmax(80px,1fr) minmax(95px,1fr) minmax(210px,2.3fr) minmax(130px,1.3fr);gap:12px;align-items:center;padding:8px}.bs-labels{background:#edf2f7;font-size:13px}.bs-row{border-bottom:1px solid #dde5ed}.bs-row.selected{background:#edf5ff}.bs-row select{width:100%;max-width:380px}.bs-footer{margin-top:12px}
+.batch-table-wrap .bs-open{margin-top:6px;padding:5px 9px;color:#215d97;font-size:13px}
+.bs-google iframe{display:block;width:100%;height:clamp(200px,40vh,380px);border:0;background:white;margin:.5rem 0}
+.bs-google details{margin-top:.5rem}.bs-google summary{cursor:pointer}.bs-google label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-right:.5rem}.bs-google input{width:min(20rem,100%)}
+@media(max-width:900px){.batch-supplier-search{max-width:calc(100vw - 80px);min-width:260px}.bs-grid{grid-template-columns:minmax(80px,.8fr) minmax(110px,1.2fr)}.bs-labels{display:none}.bs-row>div:nth-child(2):before{content:'현재 원가 · '}.bs-row>div:nth-child(3){grid-column:1/-1}.bs-row>div:last-child{grid-column:1/-1}.bs-footer{align-items:stretch}}

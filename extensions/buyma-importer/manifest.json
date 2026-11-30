@@ -1,0 +1,13 @@
+{
+ "manifest_version":3,
+ "name":"Product Finder · BUYMA 상품 가져오기",
+ "version":"1.0.0",
+ "description":"BUYMA 상품 목록에서 선택한 상품을 내 Product Finder로 가져옵니다.",
+ "permissions":["storage"],
+ "background":{"service_worker":"background.js"},
+ "action":{"default_title":"BUYMA 상품 가져오기","default_popup":"popup.html"},
+ "content_scripts":[
+  {"matches":["https://www.buyma.com/r/*"],"js":["content.js"],"run_at":"document_idle"},
+  {"matches":["https://product-finder.example.chatgpt.site/*"],"js":["bridge.js"],"run_at":"document_idle"}
+ ]
+}

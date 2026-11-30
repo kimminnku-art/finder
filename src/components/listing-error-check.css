@@ -1,0 +1,29 @@
+.listing-check {
+ margin-bottom:18px;padding:16px 20px;background:#fff;border:1px solid #cbd9e7;border-radius:10px;
+ color:#243b53;font-size:14px;line-height:1.55;overflow-wrap:anywhere;
+}
+.lc-heading,.lc-heading>div,.lc-issue,.lc-filter {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lc-heading,.lc-issue {justify-content:space-between}
+.lc-heading h3 {margin:0;font-size:17px}
+.listing-check button {min-height:36px;padding:6px 12px;font-size:13px}
+.lc-heading button[aria-expanded=true] {background:#e8f2fc;color:#174d82;border-color:#7da1c5}
+.lc-panel {border-top:1px solid #dce5ef;margin-top:14px;padding-top:10px}
+.lc-panel p {margin:6px 0 10px;color:#405a73;font-size:13px}
+.lc-filter {margin:10px 0}
+.lc-filter select {width:auto}
+.lc-file {display:grid;gap:8px;font-weight:600}
+.lc-file input {width:100%;max-width:480px;padding:8px;font:inherit}
+.lc-product {padding:10px 0;border-top:1px solid #e0e7ee}
+.batch-listing .listing-check summary {color:#244f79;white-space:normal;font-size:14px;line-height:1.6}
+.lc-product>summary span {color:#52687c}
+.lc-product ul {margin:6px 0;padding-inline-start:20px}
+.lc-product li {margin:6px 0}
+.lc-issue {align-items:baseline}
+.lc-issue>div,.lc-issue>b {flex:1 1 240px}
+.lc-issue button {flex:none}
+.listing-check .lc-error {color:#a32c21}
+.listing-check .lc-warning {color:#805007}
+.lc-source {margin-top:6px}
+.lc-source p {white-space:pre-wrap}
+.lc-source ul {max-height:14rem;overflow:auto}
+@media(max-width:600px){.listing-check{padding:14px}.lc-heading{align-items:flex-start}.lc-heading>div{gap:6px}}

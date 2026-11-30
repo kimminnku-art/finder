@@ -1,0 +1,14 @@
+.price-plan-comparison{margin:18px 0;padding:16px;border:1px solid #cbd8e8;border-radius:10px;background:#fff;color:#203750;font-size:14px;line-height:1.65}
+.price-plan-comparison>summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
+.price-plan-comparison p{margin:12px 0;color:#40566f;font-size:13px;line-height:1.7}
+.price-plan-scroll{max-width:100%;overflow-x:auto;margin:16px 0}
+.registration-ready .price-plan-scroll table{min-width:740px;table-layout:fixed}
+.registration-ready .price-plan-scroll th{font-size:13px;color:#40566f;padding:12px 10px}
+.price-plan-scroll th:nth-child(1){width:22%}.price-plan-scroll th:nth-child(2){width:16%}.price-plan-scroll th:nth-child(3){width:30%}.price-plan-scroll th:nth-child(4){width:18%}.price-plan-scroll th:nth-child(5){width:14%}
+.registration-ready .price-plan-scroll td{vertical-align:top;padding:14px 10px;font-size:13px}
+.registration-ready .price-plan-scroll small{font-size:12px;color:#40566f;line-height:1.65;margin-top:6px}
+.price-plan-scroll strong{display:block;font-size:18px;margin-top:6px;font-variant-numeric:tabular-nums}
+.price-plan-scroll button{width:100%;padding:9px 6px;font-size:13px;white-space:normal}
+.price-plan-scroll details{margin-top:8px}.price-plan-scroll summary{cursor:pointer;color:#245fa3}.price-plan-scroll ul{margin:8px 0;padding-left:16px}.price-plan-scroll li{margin:6px 0}
+.price-plan-scroll .plan-warning,.registration-ready .price-plan-scroll small.plan-warning{color:#9a3c17}
+@media(max-width:640px){.price-plan-comparison{padding:12px}.price-plan-comparison>summary{font-size:15px}}

@@ -1,0 +1,12 @@
+import {it,expect} from 'vitest';
+import {parseBuyma,candidateUrls} from '../server/adapters/parsers';
+import {emptyProduct} from '../src/core/types';
+import {searchQueries} from '../src/core/search';
+import {match} from '../src/core/calculations';
+it('공백 포함 품번 보존',()=>expect(parseBuyma('<title>Pino</title><dl><dt>ブランド品番</dt><dd>PINO 01BR</dd></dl>','https://www.buyma.com/item/1/').model).toBe('PINO 01BR'));
+it('모델명만으로 검색하지 않고 브랜드와 색상명을 보존',()=>{const p={...emptyProduct(),brand:'Gentle Monster',name:'【GENTLE MONSTER】 PINO 01BR 正規品 送料',model:'PINO'};expect(searchQueries(p)[0]).toBe('Gentle Monster PINO 01BR')});
+it('상품 설명의 품번 후보를 검색용으로만 사용',()=>{const p=parseBuyma('<title>Ferragamo</title><script type="application/ld+json">{"@type":"Product","brand":"Ferragamo"}</script><div class="item_main_tabcontent_inner">22D515 725300</div>','https://www.buyma.com/item/1/');expect(p.searchHints).toEqual(['22D515 725300']);expect(p.model).toBe('');expect(searchQueries(p)[0]).toBe('Ferragamo 22D515 725300')});
+it('상품 설명 밖 추천 품번 제외',()=>{const p=parseBuyma('<title>Ferragamo</title><script type="application/ld+json">{"@type":"Product","brand":"Ferragamo"}</script><aside>22D515 725300</aside>','https://www.buyma.com/item/1/');expect(p.searchHints).toEqual([])});
+it('절대 및 추적 파라미터 링크 지원, 다른 호스트 제외',()=>expect(candidateUrls('<a href="https://kream.co.kr/products/352204?ref=search">a</a><a href="/products/352204/">b</a><a href="https://evil.test/products/1">x</a>')).toEqual(['https://kream.co.kr/products/352204']));
+it('모델명과 코드의 차이를 동일 확정 또는 다른 상품 확정으로 오인하지 않음',()=>expect(match({...emptyProduct(),model:'PINO'},{...emptyProduct(),model:'P8NFEVNQ429L'}).status).toBe('확인 필요'));
+it('서로 다른 숫자 품번은 여전히 일치 아님',()=>expect(match({...emptyProduct(),model:'LD0274200'},{...emptyProduct(),model:'LD0274300'}).status).toBe('일치하지 않음'));

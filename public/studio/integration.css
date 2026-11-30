@@ -1,0 +1,78 @@
+/* The editor shares Product Finder's page when opened with a product job. */
+html.pf-embedded{--paper:#fff;--surface:#fff;--ink:#172b43;--muted:#728196;--line:#e0e7ef;--green:#1e5187;--green-hover:#173f6b;--lime:#dceafa;--soft:#f2f6fb;--radius:10px;background:#fff;color:var(--ink)}
+.pf-embedded body{min-width:320px;background:#fff}
+.pf-embedded .app-header,.pf-embedded .intro,.pf-embedded main>footer,.pf-embedded .art-card,.pf-embedded .local-note,.pf-embedded .section-title>span{display:none}
+.pf-embedded main{max-width:none;margin:0;padding:0}
+.pf-embedded .workspace{grid-template-columns:250px minmax(0,1fr);border:0;border-radius:0;box-shadow:none;overflow:visible}
+.pf-embedded .sidebar{padding:20px 16px;background:#fafbfd;border-right:1px solid var(--line);max-height:calc(100dvh - 90px);overflow-y:auto;scrollbar-width:thin}
+.pf-embedded .section-title{margin-bottom:12px}
+.pf-embedded .section-title h2{font-size:13px;color:#334b65}
+.pf-embedded .upload-zone{padding:14px 9px;border-color:#c9d8e9;background:#fff;color:#345b83;gap:6px}
+.pf-embedded .upload-zone:hover{border-color:#7fa6d0;background:#f0f6fd}
+.pf-embedded .upload-circle{border-color:#d9e4f0;color:#416c99;margin:0;width:32px;height:32px}
+.pf-embedded .upload-zone small,.pf-embedded .upload-zone>span:not(.upload-circle),.pf-embedded .file-card small{color:#728196}
+.pf-embedded .edit-section{margin-top:18px;padding-top:18px}
+.pf-embedded .quick-tools{gap:6px;margin-bottom:10px}
+.pf-embedded .quick-tools button{background:#fff;border-color:#d8e3ef;color:#3e6187;min-height:43px;font-size:11px}
+.pf-embedded .quick-tools button:hover:not(:disabled){background:#edf4fc;border-color:#9ebbdc}
+.pf-embedded .advanced-entry{background:#fff;border-color:#d8e3ef;color:#244e7c;padding:10px 9px;margin-bottom:9px;gap:8px}
+.pf-embedded .advanced-entry:hover:not(:disabled){background:#edf4fc}
+.pf-embedded .advanced-entry-icon{background:#edf4fc;border-color:#d8e3ef;color:#416c99;width:28px;height:28px;font-size:17px}
+.pf-embedded .advanced-entry strong{font-size:12px}
+.pf-embedded .advanced-entry small{font-size:10px;color:#728196;line-height:1.5;margin-top:3px}
+.pf-embedded .editor-tabs{background:#edf2f8;margin:17px 0 12px}
+.pf-embedded .editor-tabs button{color:#728196}
+.pf-embedded .editor-tabs button[aria-selected=true]{color:#244e7c}
+.pf-embedded textarea,.pf-embedded input[type=number],.pf-embedded select{border-color:#d5dfeb;background:#fff;color:#243b55}
+.pf-embedded textarea{min-height:94px;padding:12px;font-size:12px}
+.pf-embedded textarea:focus{border-color:#7da5d2;box-shadow:0 0 0 3px #bad6f233}
+.pf-embedded .prompt-meta,.pf-embedded .scope-note,.pf-embedded .tiny-title,.pf-embedded .field-label,.pf-embedded .save-bar>div>span,.pf-embedded .canvas-meta{color:#728196}
+.pf-embedded .suggestions{margin-top:15px}
+.pf-embedded .chips{gap:5px}
+.pf-embedded .chips button{border-color:#dce5f0;color:#52708f;padding:7px;font-size:10px}
+.pf-embedded .chips button:hover{background:#edf4fc;border-color:#b6cde7}
+.pf-embedded .apply-btn{margin-top:16px;min-height:40px}
+.pf-embedded .plan{border-color:#99b9dc}
+.pf-embedded .plan div span{background:#edf4fc;color:#416c99}
+.pf-embedded .key-hint{color:#bcd4ef}
+.pf-embedded .stage{min-width:0;background:#fff}
+.pf-embedded .stage-toolbar{height:58px;padding:0 20px;gap:8px}
+.pf-embedded .view-tabs{width:auto}
+.pf-embedded .view-tabs button{font-size:12px;color:#738297}
+.pf-embedded .view-tabs button[aria-selected=true]{color:#1e5187;background:#edf4fc}
+.pf-embedded .canvas-area{--canvas-height:clamp(340px,57dvh,620px);height:var(--canvas-height);padding:24px;background:#f3f6fa;background-image:radial-gradient(#d3dfed .7px,transparent .7px);background-size:14px 14px}
+.pf-embedded .image-holder{width:min(100%,calc((var(--canvas-height) - 48px)*var(--image-ratio,1)));box-shadow:0 3px 18px #183c6614}
+.pf-embedded .empty-state h3{font-size:16px;color:#3f5874}
+.pf-embedded .empty-state p{font-size:12px;color:#728196;max-width:290px;margin:10px auto;line-height:1.7}
+.pf-embedded .empty-state .secondary{background:#fff;border-color:#cddcec;color:#416c99}
+.pf-embedded .canvas-meta{height:38px;padding:0 20px;background:#fff;border-color:var(--line);font-size:10px}
+.pf-embedded .canvas-meta #canvasStatus,.pf-embedded .canvas-meta #dimensions{color:#617a96;font-size:10px}
+.pf-embedded .result-bottom{padding:16px 20px 0}
+.pf-embedded .history-list{min-height:54px;padding:10px 0 13px}
+.pf-embedded .history-chip{color:#617a96;border-color:#dce5ef}
+.pf-embedded .history-chip.selected{color:#1e5187;background:#edf4fc;border-color:#b7cde4}
+.pf-embedded .save-bar{min-height:70px}
+.pf-embedded .save-bar strong{font-size:12px;color:#3f5874}
+.pf-embedded .save-bar .primary{background:#fff;border:1px solid #bdcfe3;color:#345f8d;min-height:38px}
+.pf-embedded .save-bar .primary:hover{background:#edf4fc}
+.pf-embedded .pf-studio-bar{position:sticky;top:0;z-index:30;padding:13px 18px;background:#fff;border-bottom:1px solid var(--line);gap:12px;min-height:78px}
+.pf-embedded .pf-studio-bar strong{display:block;font-size:13px;line-height:1.5;color:#294c73;max-width:390px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-embedded .pf-studio-bar p{font-size:11px;line-height:1.5;color:#728196;margin:5px 0 0}
+.pf-embedded .pf-studio-bar>div:last-child{flex-shrink:0;gap:7px}
+.pf-embedded .pf-studio-bar button{font-size:11px;min-height:36px;padding:8px 11px;border-color:#d5e1ee;color:#416487;background:#fff}
+.pf-embedded .pf-studio-bar button.primary{background:#1e5187;border-color:#1e5187;color:#fff}
+.pf-embedded .pf-studio-bar button.primary:hover{background:#173f6b}
+.pf-embedded button:focus-visible,.pf-embedded a:focus-visible,.pf-embedded input:focus-visible,.pf-embedded select:focus-visible{outline-color:#7da5d2}
+.pf-embedded .studio-tag,.pf-embedded .studio-header h2 small,.pf-embedded .creative-tag,.pf-embedded .batch-header .eyebrow{display:none}
+.pf-embedded .studio-dialog,.pf-embedded .creative-dialog,.pf-embedded .batch-dialog{background:#f4f7fb;border-radius:10px}
+.pf-embedded .studio-header,.pf-embedded .creative-header,.pf-embedded .batch-header{border-color:#dce5ef}
+.pf-embedded .studio-header h2,.pf-embedded .creative-header h2,.pf-embedded .batch-header h2{color:#294c73;font-size:20px}
+.pf-embedded .studio-tools,.pf-embedded .studio-properties,.pf-embedded .studio-insert-bar,.pf-embedded .studio-options{border-color:#dce5ef;background:#fbfcfe}
+.pf-embedded .studio-tools button[aria-pressed=true],.pf-embedded .studio-layer.selected{background:#edf4fc;border-color:#a9c3e0;color:#1e5187}
+.pf-embedded .studio-viewport,.pf-embedded .creative-viewport{background-color:#edf2f8;background-image:radial-gradient(#c7d7e8 .6px,transparent .6px)}
+.pf-embedded .studio-properties h3,.pf-embedded .studio-properties label,.pf-embedded .studio-status,.pf-embedded .studio-insert-bar>span,.pf-embedded .studio-tools button{color:#617a96}
+.pf-embedded .studio-properties input:not([type=range]):not([type=file]),.pf-embedded .studio-properties textarea,.pf-embedded .studio-properties select{background:#fff;border-color:#d5e1ee;color:#294c73}
+.pf-embedded .secondary{border-color:#cddcec;color:#416c99;background:#fff}
+.pf-embedded .notice{background:#244e7c;color:#fff}
+@media(max-width:960px){.pf-embedded .pf-studio-bar{align-items:flex-start;flex-direction:column;gap:9px}.pf-embedded .pf-studio-bar strong{max-width:calc(100vw - 36px)}.pf-embedded .pf-studio-bar>div:last-child{width:100%}.pf-embedded .pf-studio-bar [data-back]{margin-left:auto}.pf-embedded .sidebar{max-height:calc(100dvh - 125px)}.pf-embedded .workspace{grid-template-columns:230px minmax(0,1fr)}.pf-embedded .stage-toolbar{height:auto;min-height:58px;padding:8px 12px;flex-wrap:wrap}.pf-embedded .history-actions{margin-left:auto}}
+@media(max-width:650px){.pf-embedded .workspace{display:flex;flex-direction:column}.pf-embedded .sidebar{max-height:none;border-right:0;padding:16px;overflow:visible}.pf-embedded .upload-section{margin-bottom:2px}.pf-embedded .edit-section{margin-top:14px;padding-top:14px}.pf-embedded .advanced-entry{padding:10px}.pf-embedded .canvas-area{--canvas-height:360px}.pf-embedded .stage-toolbar{min-height:54px}.pf-embedded .view-tabs button{font-size:11px}.pf-embedded .pf-studio-bar{position:static;padding:12px}.pf-embedded .pf-studio-bar button{font-size:10px;padding:8px}.pf-embedded .pf-studio-bar [data-back]{margin-left:0}.pf-embedded .canvas-meta{padding:0 12px}.pf-embedded .result-bottom{padding:14px 14px 0}.pf-embedded textarea{font-size:16px}.pf-embedded .save-bar{gap:8px}.pf-embedded .save-bar .primary{font-size:11px}}
