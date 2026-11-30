@@ -2,7 +2,8 @@ import {describe,it,expect} from 'vitest';
 import {strFromU8,unzipSync} from 'fflate';
 import {FIXED_PURCHASE_NOTICE,buymaTextLength,SIZE_SUPPLEMENT_LIMIT,PRODUCT_COMMENT_LIMIT} from '../src/core/buyma-description';
 import {buildDraftCsv,csvZip,type DraftCsvInput} from '../src/core/buyma-csv';
-import {buildBatchCsv,type BatchEntry} from '../src/core/batch-listing';
+import {buildBatchCsv} from '../src/core/batch-listing';
+import {entryFor} from './helpers/batch-entry';
 import {registrationCopyText} from '../src/core/registration';
 import type {BuymaBrand} from '../src/core/buyma-catalog';
 
@@ -30,8 +31,8 @@ describe('상품 설명과 고정 구매 전 주의사항의 CSV 배치',()=>{
   const old={...draft(''),purchaseNotice:'다른 문구',comment:'다른 문구'};const record=item(buildDraftCsv(old,brands));expect(record['色サイズ補足']).toBe(requested);expect(record['商品コメント']).toBe('');
  });
  it('이전에 담아 둔 5개 일괄 상품도 각각의 설명과 같은 고정 문구를 분리하여 생성',()=>{
-  // Legacy entries contain only a draft; exporting does not need to rewrite stored workspaces.
-  const entries=Array.from({length:5},(_,i)=>({id:'legacy-'+i,draft:draft('商品 '+(i+1)+' の説明',i+1),included:true} as BatchEntry));
+  // Stored batch entries always include a workspace; readBatch rejects draft-only entries.
+  const entries=Array.from({length:5},(_,i)=>entryFor(draft('商品 '+(i+1)+' の説明',i+1),'legacy-'+i));
   const result=buildBatchCsv(entries,brands);expect(result.errors).toEqual([]);expect(result.items.rows).toHaveLength(5);
   entries.forEach((entry,i)=>{expect(item(result,i)['商品コメント']).toBe(entry.draft.description);expect(item(result,i)['色サイズ補足']).toBe(requested);});
  });

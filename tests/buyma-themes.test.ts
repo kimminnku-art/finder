@@ -2,7 +2,8 @@ import {describe,it,expect} from 'vitest';
 import {strFromU8,unzipSync} from 'fflate';
 import {buymaThemes,buymaThemeSource,themeLabel,searchBuymaThemes,isBuymaThemeId} from '../src/core/buyma-themes';
 import {buildDraftCsv,csvZip,type DraftCsvInput} from '../src/core/buyma-csv';
-import {buildBatchCsv,type BatchEntry} from '../src/core/batch-listing';
+import {buildBatchCsv} from '../src/core/batch-listing';
+import {entryFor} from './helpers/batch-entry';
 import {FIXED_NOTICE_IMAGE_URL} from '../src/core/buyma-defaults';
 const input=(themeId?:string,id='PF-THEME'):DraftCsvInput=>({title:'商品名',description:'商品の説明',sizes:[{size:'ONE SIZE',sale:30000}],basePriceJpy:30000,settings:{managementNumber:id,brandId:'0',brandName:'Brand',categoryId:'3341',colorName:'ブラック',colorId:'2',purchaseArea:'2002003',purchaseCity:'000',shippingArea:'2002003',shippingCity:'000',themeId}});
 const zipText=(result:ReturnType<typeof buildDraftCsv>)=>strFromU8(unzipSync(csvZip(result))['items.csv']);
@@ -29,7 +30,7 @@ describe('BUYMA 공식 테마 코드',()=>{
   expect(themeLabel()).toBe('지정 없음');expect(themeLabel('')).toBe('지정 없음');expect(themeLabel('999999')).toBe('알 수 없는 테마');
  });
  it.each([undefined,'','0','57','198'])('개별 CSV의 テーマ 값을 보존: %s',id=>{
-  const r=buildDraftCsv(input(id),[]);expect(r.errors).toEqual([]);expect(field(r,'テーマ')).toBe(id??'');expect(field(r,'単価')).toBe('30000');expect(field(r,'商品イメージ1')).toBe(FIXED_NOTICE_IMAGE_URL);expect(r.items.rows[0]).toHaveLength(r.items.headers.length);expect(zipText(r)).toContain('"テーマ","商品イメージ1"');
+  const r=buildDraftCsv(input(id),[]);expect(r.errors).toEqual([]);expect(field(r,'テーマ')).toBe(id??'');expect(field(r,'単価')).toBe('30000');expect(field(r,'商品イメージ1')).toBe(FIXED_NOTICE_IMAGE_URL);expect(r.items.rows[0]).toHaveLength(r.items.headers.length);expect(zipText(r)).toContain('"テーマ","買付先名1","買付先URL1","商品イメージ1"');
  });
  it('공개 출품에도 테마를 넣고 오류 목록을 지운 결과도 ZIP 직전 재검증',()=>{
   const d=input('198');d.settings.listingMode='publish';const r=buildDraftCsv(d,[]);expect(r.errors).toEqual([]);expect(field(r,'コントロール')).toBe('公開');expect(zipText(r)).toContain('"198"');
@@ -40,8 +41,8 @@ describe('BUYMA 공식 테마 코드',()=>{
  });
  it('테마와 사진 수가 다른 상품·구버전 상품을 한 ZIP에 정확히 정렬',()=>{
   const drafts=[input('57','PF-A'),input('198','PF-B'),input(undefined,'PF-C')];drafts[0].imageUrls=['https://images.example.com/first.jpg','https://images.example.com/second.png'];drafts[1].settings.listingMode='publish';
-  const entries=drafts.map((draft,i)=>({id:String(i),included:true,draft}) as BatchEntry),r=buildBatchCsv(entries,[]);expect(r.errors).toEqual([]);expect(r.items.rows.every(row=>row.length===r.items.headers.length)).toBe(true);
+  const entries=drafts.map((draft,i)=>entryFor(draft,String(i))),r=buildBatchCsv(entries,[]);expect(r.errors).toEqual([]);expect(r.items.rows.every(row=>row.length===r.items.headers.length)).toBe(true);
   expect(r.items.rows.map((_,i)=>field(r,'テーマ',i))).toEqual(['57','198','']);expect(r.items.rows.map((_,i)=>field(r,'コントロール',i))).toEqual(['下書き','公開','下書き']);
-  expect(field(r,'商品イメージ1',0)).toBe('https://images.example.com/first.jpg');expect(field(r,'商品イメージ3',0)).toBe(FIXED_NOTICE_IMAGE_URL);expect(field(r,'商品イメージ1',2)).toBe(FIXED_NOTICE_IMAGE_URL);expect(field(r,'商品イメージ2',2)).toBe('');expect(zipText(r)).toContain('"57","https://images.example.com/first.jpg"');
+  expect(field(r,'商品イメージ1',0)).toBe('https://images.example.com/first.jpg');expect(field(r,'商品イメージ3',0)).toBe(FIXED_NOTICE_IMAGE_URL);expect(field(r,'商品イメージ1',2)).toBe(FIXED_NOTICE_IMAGE_URL);expect(field(r,'商品イメージ2',2)).toBe('');expect(zipText(r)).toContain('"57","","","https://images.example.com/first.jpg"');
  });
 });

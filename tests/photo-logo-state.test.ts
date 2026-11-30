@@ -11,6 +11,7 @@ vi.mock('../public/studio/logo-auto.mjs',()=>({automaticLogoCutout:vi.fn()}));
 vi.mock('../public/studio/file-save.mjs',()=>({saveFiles:vi.fn()}));
 vi.mock('../public/studio/background.mjs',()=>({removeBackground:vi.fn()}));
 vi.mock('../public/studio/engine.mjs',()=>({
+ LIMITS:{bytes:64*1024*1024,pixels:32000000,edge:16384},
  importFile:vi.fn().mockResolvedValue({}),decode:vi.fn(),makeCanvas:(width:number,height:number)=>({width,height}),
  context:()=>({drawImage:vi.fn(),putImageData:vi.fn(),getImageData:()=>({data:new Uint8ClampedArray(16),width:2,height:2})}),canvasBlob:vi.fn().mockResolvedValue(new Blob(['png'],{type:'image/png'})),
 }));

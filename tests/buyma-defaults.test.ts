@@ -4,7 +4,8 @@ import {unzipSync,strFromU8} from 'fflate';
 import {createHash} from 'node:crypto';
 import {purchaseDeadline,PURCHASE_PERIOD_DAYS,FIXED_NOTICE_IMAGE_URL} from '../src/core/buyma-defaults';
 import {buildDraftCsv,csvZip,type DraftCsvInput} from '../src/core/buyma-csv';
-import {buildBatchCsv,type BatchEntry} from '../src/core/batch-listing';
+import {buildBatchCsv} from '../src/core/batch-listing';
+import {entryFor} from './helpers/batch-entry';
 import image from '../src/data/buyma-notice-image.json';
 
 const input=(id=1):DraftCsvInput=>({title:'商品 '+id,description:'説明',sizes:[{size:'ONE SIZE',sale:73340,referenceSizeId:''}],settings:{managementNumber:'PF-DEADLINE-'+id,brandId:'105',brandName:'',categoryId:'3360',colorName:'ブラック',colorId:'2',purchaseArea:'2002003',purchaseCity:'001',shippingArea:'2002003',shippingCity:'001'}});
@@ -26,7 +27,7 @@ describe('구매기한 90일 고정',()=>{
   expect(csv).toContain('"購入期限"');expect(csv).toContain('"2027/02/08"');expect(csv).not.toContain('2020/01/01');expect(result.items.rows[0][index]).toBe('2020/01/01');expect(result.items.rows[0][2]).toBe('下書き');
  });
  it('이전에 담아 둔 5개 상품에도 모두 같은 다운로드 기준 구매기한을 적용',()=>{
-  const entries=Array.from({length:5},(_,i)=>({id:String(i),included:true,draft:input(i)} as BatchEntry));const result=buildBatchCsv(entries,brands);
+  const entries=Array.from({length:5},(_,i)=>entryFor(input(i),String(i)));const result=buildBatchCsv(entries,brands);
   const csv=strFromU8(unzipSync(csvZip(result,new Date('2026-11-10T03:00:00Z')))['items.csv']);expect(csv.match(/2027\/02\/08/g)).toHaveLength(5);expect(result.items.rows.every(r=>r[8]==='10')).toBe(true);expect(result.colorsizes.rows.every(r=>r[5]==='0')).toBe(true);
   expect(result.items.headers.filter(h=>h.startsWith('商品イメージ'))).toEqual(['商品イメージ1']);expect(csv.split(FIXED_NOTICE_IMAGE_URL)).toHaveLength(6);expect(result.items.rows.every(r=>r[result.items.headers.indexOf('商品イメージ1')]===FIXED_NOTICE_IMAGE_URL)).toBe(true);
  });

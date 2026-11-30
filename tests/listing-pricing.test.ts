@@ -97,7 +97,9 @@ describe('기본가 방식의 개별·일괄 CSV',()=>{
  });
  it('기본가 미완성은 목록에 저장하되 잘못된 데이터 형식은 거부',()=>{
   const storage=memory(),entries=upsertBatch([],workspace(),draft(null));saveBatch(storage,entries);expect(readBatch(storage).entries[0].draft.basePriceJpy).toBeNull();
-  expect(()=>csvZip(buildBatchCsv(entries,[]))).toThrow('기본 판매가');
+  // A missing base price lands in the unpriced queue unselected; even if the seller selects it, export is blocked.
+  expect(entries[0].queue).toBe('unpriced');expect(entries[0].included).toBe(false);
+  expect(()=>csvZip(buildBatchCsv([{...entries[0],included:true}],[]))).toThrow('기본 판매가');
   entries[0].draft.basePriceJpy='45000' as unknown as number;expect(()=>saveBatch(storage,entries)).toThrow('형식');
  });
 });

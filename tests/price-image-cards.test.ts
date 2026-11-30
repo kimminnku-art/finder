@@ -4,7 +4,7 @@ import {detectPriceCards,cleanPriceCardPixels,priceCardWords} from '../src/core/
 import {imagePrices,imagePriceChange,matchImageSize,ocrSize} from '../src/core/price-image';
 import {sizeKey,sortSizeItems} from '../src/core/size-rows';
 import {recommendedReferenceSize} from '../src/core/buyma-category';
-import {buildDraftCsv} from '../src/core/buyma-csv';
+import {buildDraftCsv,csvZip} from '../src/core/buyma-csv';
 import {defaults} from '../src/core/calculations';
 import {registrationPrices,registrationPriceText} from '../src/core/registration';
 import {saleDefaults} from '../src/core/sales';
@@ -44,7 +44,8 @@ describe('KREAM 카드별 이미지 인식과 US 옵션',()=>{
   expect(registrationPriceText(ready,[])).toContain('235 (US 4.5)：60,000円');expect(registrationPriceText(ready,[])).toContain('235 (US 5)：60,000円');
   expect(recommendedReferenceSize('3321','235 (US 4.5)')).toBe('235');expect(recommendedReferenceSize('3321','23.5 (US 5)')).toBe('235');
   const result=buildDraftCsv({title:'商品',description:'説明',sizes:ready.map(r=>({size:r.label,sale:r.saleJpy!})),settings:{managementNumber:'PF-OPTIONS',brandId:'105',brandName:'',categoryId:'3321',colorName:'ブラック',colorId:'2',purchaseArea:'2002003',purchaseCity:'000',shippingArea:'2002003',shippingCity:'000'}},[['105','adidas',false]]);
-  expect(result.errors).toEqual([]);expect(result.colorsizes.rows).toHaveLength(21);expect(result.colorsizes.rows.slice(1,3).map(r=>[r[3],r[5]])).toEqual([['235 (US 4.5)','235'],['235 (US 5)','235']]);
+  // 21 options exceed BUYMA's 20-size limit: export is blocked, but nothing is silently truncated.
+  expect(result.errors).toHaveLength(1);expect(result.errors[0]).toContain('21/20');expect(()=>csvZip(result)).toThrow();expect(result.colorsizes.rows).toHaveLength(21);expect(result.colorsizes.rows.slice(1,3).map(r=>[r[3],r[5]])).toEqual([['235 (US 4.5)','235'],['235 (US 5)','235']]);
   expect(sortSizeItems(['245','240 (US 5.5)','235 (US 4.5)','235 (US 5)'],s=>s)).toEqual(['235 (US 4.5)','235 (US 5)','240 (US 5.5)','245']);
  });
 });

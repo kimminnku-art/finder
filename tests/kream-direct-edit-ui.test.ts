@@ -34,6 +34,7 @@ class Element {
  showModal(){this.open=true;}
  close(){this.open=false;for(const fn of this.events.get('close')||[])fn();}
  after(node:Element){this.afterNode=node;}
+ before(node:Element){this.beforeNode=node;}
 }
 const png=(text='original')=>new Blob([text],{type:'image/png'});
 const photo=(index=0)=>({index,src:'/api/studio/kream?image='+encodeURIComponent(`https://kream-phinf.pstatic.net/${index}.png`),previewSrc:'/preview/'+index});
